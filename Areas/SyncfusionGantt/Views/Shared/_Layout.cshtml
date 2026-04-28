@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Enterprise Project Planner</title>
+    
+    <!-- Syncfusion Styles (Updated to 33.2.4) -->
+    <link href="https://cdn.syncfusion.com/ej2/33.2.4/material.css" rel="stylesheet" />
+    
+    <!-- Custom Design Tokens & Global Styles -->
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #7f8c8d;
+            --accent-color: #3498db;
+            --bg-color: #f9f9f9;
+            --surface-color: white;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --border-radius: 12px;
+        }
+
+        body, html { 
+            margin: 0; 
+            padding: 0; 
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: var(--bg-color); 
+            height: 100%;
+        }
+
+        .main-wrapper {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        header {
+            background: var(--surface-color);
+            padding: 15px 30px;
+            border-bottom: 1px solid #eee;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            flex-shrink: 0;
+        }
+
+        .container-fluid {
+            flex-grow: 1;
+            padding: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @RenderSection("Styles", required: false)
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <header>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1 style="color: var(--primary-color); margin: 0; font-size: 1.5rem; font-weight: 700;">@ViewData["Title"]</h1>
+                    <p style="color: var(--secondary-color); margin: 2px 0 0 0; font-size: 0.9rem;">@ViewData["Subtitle"]</p>
+                </div>
+                <div class="user-profile">
+                    <!-- Placeholder for user profile or settings -->
+                </div>
+            </div>
+        </header>
+
+        <main role="main" class="container-fluid">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- Syncfusion Scripts (Updated to 33.2.4) -->
+    <script src="https://cdn.syncfusion.com/ej2/33.2.4/dist/ej2.min.js"></script>
+    
+    <script>
+        // Register License globally
+        if (typeof ej !== 'undefined') {
+            ej.base.registerLicense('@ViewBag.SyncfusionLicense');
+        }
+    </script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>
