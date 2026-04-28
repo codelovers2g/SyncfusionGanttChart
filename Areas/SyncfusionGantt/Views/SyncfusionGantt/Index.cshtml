@@ -1,0 +1,61 @@
+@{
+    ViewData["Title"] = "Enterprise Project Lifecycle Manager";
+    ViewData["Subtitle"] = "Production Monitoring & Resource Scheduling";
+}
+
+@section Styles {
+    <style>
+        .gantt-wrapper {
+            flex-grow: 1;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            background: white;
+            overflow: hidden;
+            border: 1px solid #eee;
+        }
+        
+        .status-indicator { display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; }
+        .status-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid white; box-shadow: 0 0 5px rgba(0,0,0,0.2); }
+        .positive .status-dot { background-color: #00c853; }
+        .negative .status-dot { background-color: #ff1744; }
+        .neutral .status-dot { background-color: #ffea00; }
+    </style>
+}
+
+<div id="gantt-container" class="gantt-wrapper">
+    <div id="GanttControl"></div>
+</div>
+
+<script id="statusTemplate" type="text/x-template">
+    <div class="status-indicator ${health}">
+        <span class="status-dot"></span>
+        <span class="status-text">${health}</span>
+    </div>
+</script>
+
+@section Scripts {
+    <!-- Custom Gantt wrapper logic for handling enterprise features -->
+    <script src="/js/syncfusion-gantt.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof ej === 'undefined') {
+                document.getElementById('GanttControl').innerHTML = "<div style='padding:20px; color:red;'>Syncfusion library failed to load. Please check your internet connection.</div>";
+                return;
+            }
+
+            const config = {
+                containerId: '#GanttControl',
+                projectUid: '@ViewContext.RouteData.Values["projectUid"]',
+                versionUid: '@ViewContext.RouteData.Values["versionUid"]',
+                urls: {
+                    getTasks: '@Url.Action("GetProjectTasks", "SyncfusionGantt")',
+                    saveTask: '@Url.Action("SaveTask", "SyncfusionGantt")',
+                    deleteTasks: '@Url.Action("DeleteTasks", "SyncfusionGantt")'
+                }
+            };
+            
+            new SyncfusionGantt(config);
+        });
+    </script>
+}
